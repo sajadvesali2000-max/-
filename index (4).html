@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#10242b">
+  <meta name="description" content="VESAWORLD؛ دنیای سه‌بعدی بلوکی برای بازی، ساخت‌وساز و همکاری دوستانه.">
+  <title>VESAWORLD | دنیای بلوکی</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main id="gameRoot">
+    <canvas id="gameCanvas" aria-label="محیط سه‌بعدی بازی"></canvas>
+
+    <section id="welcome" class="screen">
+      <div class="welcome-card">
+        <div class="emblem">🏫</div>
+        <p class="eyebrow">A WORLD TO BUILD TOGETHER</p>
+        <h1>VESAWORLD</h1>
+        <p class="intro">یک دنیای سه‌بعدی بلوکی؛ حرکت کن، محیط را کشف کن و با دوستانت بساز.</p>
+        <label for="playerName">نام بازیکن</label>
+        <input id="playerName" maxlength="18" value="دانش‌آموز" autocomplete="nickname" placeholder="نام نمایشی">
+        <div class="skin-heading">ظاهر شخصیت</div>
+        <div id="skinPicker" class="skin-picker">
+          <button class="skin-option selected" data-skin="ocean"><i style="--skin:#397da8"></i>آبی</button>
+          <button class="skin-option" data-skin="forest"><i style="--skin:#477b50"></i>جنگلی</button>
+          <button class="skin-option" data-skin="royal"><i style="--skin:#7653a6"></i>بنفش</button>
+          <button class="skin-option" data-skin="sunset"><i style="--skin:#c36d42"></i>غروب</button>
+          <button class="skin-option" data-skin="rose"><i style="--skin:#b65f79"></i>رز</button>
+          <button class="skin-option" data-skin="gold"><i style="--skin:#b18a3d"></i>طلایی</button>
+          <button class="skin-option" data-skin="violet"><i style="--skin:#5367a8"></i>نیلی</button>
+        </div>
+        <button id="enterButton" class="primary-button">ورود به VESAWORLD</button>
+        <p class="small-note">برای بازی چندنفره، این صفحه را با دوستانت به اشتراک بگذار.</p>
+      </div>
+    </section>
+
+    <div id="hud" class="hidden">
+      <header class="topbar">
+        <div class="brand-panel panel"><strong>VESAWORLD</strong><span id="connectionStatus">در حال اتصال…</span></div>
+        <div class="top-actions">
+          <div class="panel online-panel">آنلاین: <b id="onlineCount">1</b></div>
+          <button id="voiceButton" class="hud-button">🎙 میکروفون</button>
+          <button id="chatToggle" class="hud-button">💬 چت</button>
+          <button id="leaveButton" class="hud-button">خروج</button>
+        </div>
+      </header>
+
+      <div id="crosshair">＋</div>
+      <div id="toast" role="status" aria-live="polite"></div>
+
+      <section id="chatPanel" class="panel chat-panel hidden">
+        <div class="chat-title"><b>گفت‌وگوی دنیا</b><button id="closeChat" aria-label="بستن">×</button></div>
+        <div id="messages" class="messages"><p class="system-message">به VESAWORLD خوش آمدی. گفت‌وگو را دوستانه نگه دار.</p></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" maxlength="180" autocomplete="off" placeholder="پیامت را بنویس…">
+          <button type="submit">ارسال</button>
+        </form>
+      </section>
+
+      <div class="help-card panel" id="desktopHelp">W A S D حرکت · موس نگاه · Space پرش<br>Shift دویدن · کلیک چپ حذف بلوک · راست‌کلیک ساخت<br>۱ تا ۶ انتخاب بلوک · T بازکردن چت</div>
+
+      <div class="hotbar" id="hotbar">
+        <button class="block-slot selected" data-kind="grass" title="چمن"><small>1</small>🟩</button>
+        <button class="block-slot" data-kind="stone" title="سنگ"><small>2</small>🪨</button>
+        <button class="block-slot" data-kind="wood" title="چوب"><small>3</small>🪵</button>
+        <button class="block-slot" data-kind="brick" title="آجر"><small>4</small>🧱</button>
+        <button class="block-slot" data-kind="glass" title="شیشه"><small>5</small>🪟</button>
+        <button class="block-slot" data-kind="sand" title="شن"><small>6</small>🟨</button>
+      </div>
+
+      <div id="mobileControls" class="mobile-controls">
+        <div id="joystick" class="joystick"><div id="joystickKnob"></div></div>
+        <div class="mobile-actions">
+          <button id="jumpButton" class="touch-button">پرش</button>
+          <button id="breakButton" class="touch-button">حذف</button>
+          <button id="placeButton" class="touch-button">ساخت</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="fatalError" class="fatal-error hidden"></div>
+  </main>
+  <script type="module" src="/static/game.js"></script>
+</body>
+</html>
